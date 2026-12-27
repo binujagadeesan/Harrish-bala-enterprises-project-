@@ -89,7 +89,9 @@ interface LocalStore {
   settings: SeedBusinessSettings;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'backend', 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'hb-data')
+  : path.resolve(process.cwd(), 'backend', 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'store.json');
 
 let mode: 'mongodb' | 'local' = 'local';
