@@ -138,3 +138,18 @@ export const EnquiryModel = mongoose.models.Enquiry || mongoose.model('Enquiry',
 export const AdminModel = mongoose.models.Admin || mongoose.model('Admin', adminSchema);
 export const BusinessSettingsModel =
   mongoose.models.BusinessSettings || mongoose.model('BusinessSettings', businessSettingsSchema);
+
+const orderSchema = new mongoose.Schema(
+  {
+    orderId: { type: String, required: true, unique: true },
+    mode: { type: String, enum: ['online', 'offline'], required: true },
+    productName: { type: String, required: true },
+    qty: { type: Number, required: true },
+    payment: { type: String, enum: ['upi', 'debitcard', 'creditcard', 'offline cash'], required: true },
+    remarks: { type: String, enum: ['online transaction', 'whatsapp enquiry'] },
+  },
+  { timestamps: true }
+);
+
+export const Order = mongoose.models.Order || mongoose.model('Order', orderSchema);
+export const OrderModel = Order;

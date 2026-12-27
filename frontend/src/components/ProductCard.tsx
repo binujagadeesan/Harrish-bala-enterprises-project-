@@ -38,6 +38,7 @@ export function ProductCard({ product, categoryLabel, settings, onQuickView }: P
               src={product.image}
               alt={product.name}
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
               className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"

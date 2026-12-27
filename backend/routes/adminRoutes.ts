@@ -50,7 +50,9 @@ import {
 
 const router = Router();
 
-const UPLOAD_DIR = path.resolve(process.cwd(), 'public', 'uploads');
+const UPLOAD_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.resolve(process.cwd(), 'public', 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED_MIME_TO_EXT: Record<string, string> = {
