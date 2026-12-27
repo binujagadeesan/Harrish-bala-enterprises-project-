@@ -1,0 +1,754 @@
+HARISH BALA ENTERPRISES
+Complete MERN Stack Website — Google AI Studio Master Implementation Prompt
+How to use: Upload the original Harish Bala Enterprises reference image to Google AI Studio, then paste this entire prompt. Ask Google AI Studio to create the project files and implement the application. Keep this Markdown file as the master specification.
+
+Critical: The uploaded reference image is the source of truth for the storefront appearance. Reproduce it faithfully. Do not redesign it.
+
+1. Project objective
+Build a complete, working, production-ready full-stack e-commerce and bulk-enquiry website for HARISH BALA ENTERPRISES, based on the attached website screenshot.
+
+The application must have:
+- A customer-facing storefront matching the supplied reference image.
+- A working product catalogue and product categories.
+- A functional shopping cart.
+- WhatsApp enquiry actions.
+- A bulk-order enquiry form.
+- A secure admin login and admin dashboard.
+- MongoDB database integration.
+- A Node.js and Express.js REST API.
+- Complete frontend and backend source code.
+- Validation, error handling, security controls and deployment documentation.
+Do not create only a static mockup. All visible interactive elements must work and frontend data must be connected to the backend.
+2. Mandatory reference-image preservation rules
+The attached screenshot is the master visual reference. Study the entire image from top to bottom before writing code.
+2.1 Do not alter the original design
+Reproduce the reference as closely as possible, including:
+- Original visual hierarchy and section order.
+- Original font family or the closest visually matching font if the exact font cannot be identified.
+- Original font sizes, font weights, line heights and text alignment.
+- Original colours, background colours, borders and shadows.
+- Original content widths, margins, padding, gaps and spacing.
+- Original header and navigation proportions.
+- Original hero-section proportions and image placement.
+- Original product-card dimensions, grid arrangement and image proportions.
+- Original button sizes, shapes, colours and positions.
+- Original price-list layout.
+- Original bulk-enquiry form layout.
+- Original footer layout and alignment.
+Do not arbitrarily enlarge text, shrink text, add new visual effects, introduce a new colour palette, change the card design, change the section order or add decorative elements that are not in the reference.
+
+Do not replace the original design with a generic e-commerce template, dashboard template or modern redesign.
+
+Do not change the storefront just because a different design might look more modern.
+2.2 Responsive implementation
+The supplied screenshot is a narrow, mobile-like page capture. Treat its visual proportions and arrangement as the reference.
+- At the reference viewport width, match the screenshot as closely as possible.
+- On mobile, preserve the same visual hierarchy and compact presentation.
+- On larger screens, adapt the layout carefully without changing the design language.
+- Avoid horizontal overflow, overlapping text, clipped buttons and distorted product images.
+- Do not use responsive breakpoints that unexpectedly change font sizes or spacing at the reference viewport.
+- Keep all product images in their intended card areas using consistent aspect ratios and object-fit: cover where appropriate.
+2.3 Implementation verification
+After implementation:
+1. Run the application.
+2. Capture screenshots at the same approximate viewport dimensions as the supplied reference.
+3. Compare the implementation section by section against the reference.
+4. Correct differences in typography, dimensions, spacing, alignment, colours and image placement.
+5. Repeat until the result is as close as reasonably possible.
+Do not claim pixel-perfect accuracy unless it has actually been visually checked.
+3. Website sections to reproduce
+Keep this exact section order.
+3.1 Announcement bar
+At the top of the website, reproduce the slim dark-green announcement strip.
+
+Use the same compact, uppercase promotional style visible in the reference. The reference text communicates:
+- Food-grade quality
+- Plastic-free
+- 100% natural
+- Biodegradable
+- Bulk orders open
+Keep the strip's original height, text scale, background and alignment.
+3.2 Header and navigation
+Reproduce the header with:
+- Company logo on the left.
+- HARISH BALA branding and subtitle.
+- Navigation links: Home, Products and Price List.
+- Cart button on the right with a cart count.
+Navigation must work:
+- Home scrolls to the hero section.
+- Products scrolls to the product catalogue.
+- Price List scrolls to the price list.
+- Cart opens the cart view or cart drawer.
+Use the supplied company logo if it is available in the uploaded assets. Do not invent a replacement logo. If the logo is not available as a separate asset, crop or recreate it only when technically and legally appropriate; otherwise provide a clearly marked logo asset placeholder for the owner to replace.
+3.3 Hero section
+Reproduce the hero section with the same two-column composition shown in the screenshot:
+
+Left side:
+- Company/product logo image.
+- Small eco-friendly and plastic-free label.
+- Main heading: “NATURALLY ECO. BEAUTIFULLY SIMPLE.”
+- Short supporting description about areca leaf plates and compostable/biodegradable products.
+- Add to Cart button.
+- WhatsApp Order button.
+Right side:
+- Large food/product lifestyle image matching the reference composition.
+Keep the same pale-green background, dark-green heading style, button proportions, image placement and overall section height.
+
+The hero buttons must work:
+- Add to Cart adds the selected featured product or opens the relevant product selection if no featured product is configured.
+- WhatsApp Order opens WhatsApp with a prefilled product enquiry message.
+Do not invent a featured product price. Store featured-product selection in the database or make it configurable in the admin dashboard.
+3.4 Shop by Category / product catalogue
+Reproduce the centered “SHOP BY CATEGORY” heading and underline/accent.
+
+The screenshot shows a compact product grid with image-led product cards. Preserve the reference card layout, spacing, image sizes, border treatment, typography and button styles.
+
+Seed the initial catalogue with the product names visible in the reference:
+1. Areca Leaf Plates
+2. Paper Plates
+3. Bio Paper Cups
+4. Rippled Cups
+5. Cane Bio Cups
+6. Custom Printed Cups
+7. Bagasse Lids
+8. Aluminium Plates
+9. Tea Cups
+10. Food Containers
+11. Table Roll
+12. Tissue Paper
+13. Water Bottles
+14. Herbal Tea
+The product names and prices must be editable in the admin dashboard.
+
+Each product card should support:
+- Product image.
+- Product name.
+- Short size/description.
+- Display price and unit.
+- Add to Cart button.
+- WhatsApp button.
+Use the actual product images supplied by the owner wherever available. Do not use unrelated or misleading product images. If a product image is missing, use a neutral placeholder with the correct product name until the owner uploads the real image.
+
+Product card interactions:
+- Add to Cart updates the cart immediately.
+- Cart count updates immediately.
+- WhatsApp opens a prefilled message containing the product name and relevant product details.
+- Product data must come from MongoDB through the API, not from hardcoded frontend arrays.
+3.5 Price List section
+Reproduce the “PRICE LIST” section as shown:
+- Centered heading.
+- Thin green underline/accent.
+- Compact list of product names on the left.
+- Prices and units on the right.
+- Small green action button on each row.
+Include the product and size variations visible in the reference where readable, including the round areca plate size variations and the other catalogue products.
+
+Important data-entry rule:
+
+The screenshot is a visual reference, not a reliable high-resolution price document. Some small text and digits may be difficult to read. Do not guess or silently fabricate uncertain prices, phone numbers, email addresses, addresses or product specifications.
+
+Create the database fields and admin forms so the owner can enter and correct the exact values. Where a value cannot be confidently read, use a clearly identified “Price to be confirmed” or an editable placeholder in the initial seed data. Do not show invented prices as confirmed prices.
+
+Each price-list row should have a working action button. It can add the relevant item to the cart or open a WhatsApp enquiry for that item, matching the reference's compact action style.
+3.6 Bulk Order Enquiry section
+Reproduce the “BULK ORDER ENQUIRY” section with the same heading, spacing, background and centered form.
+
+Include these fields:
+1. Hotel / Business Name
+2. Product Requirement
+3. Quantity (example format: 1000 pcs)
+Include the WhatsApp enquiry submit button with the same green, rounded style as the reference.
+
+Form behaviour:
+- Validate required fields.
+- Validate quantity as a positive number.
+- Show clear inline validation messages without disrupting the design.
+- Save each successful enquiry to MongoDB.
+- Generate a readable enquiry reference number.
+- Open WhatsApp with a prefilled message containing the submitted details and the business WhatsApp number configured by the admin.
+- Prevent accidental duplicate submissions while a request is processing.
+- Show a success or error message after the API response.
+- Never expose private server credentials in frontend code.
+If WhatsApp cannot be opened, the enquiry must still be saved to MongoDB and the customer must see a clear confirmation.
+3.7 Footer
+Reproduce the dark-green footer at the bottom, including:
+- Company logo.
+- “Quality Products... Better Tomorrow...” style tagline visible in the reference.
+- HARISH BALA ENTERPRISES business name.
+- Contact information.
+- Lakshmi Paper Cup business/contact line if confirmed by the owner.
+- Email address.
+- Location/address.
+Use the details visible in the reference only when they can be read reliably. The screenshot's small contact text must be verified by the owner before production. Put all business contact details in editable admin settings; do not scatter them as hardcoded strings throughout the code.
+
+Footer links must work:
+- Telephone links use tel:.
+- Email uses mailto:.
+- WhatsApp uses the configured WhatsApp link.
+- Website/social links should appear only when configured.
+4. Functional requirements
+4.1 Shopping cart
+Implement a functional cart.
+
+Features:
+- Add products.
+- Increase/decrease quantity.
+- Remove products.
+- Display item name, unit price, quantity and line total.
+- Calculate subtotal.
+- Display the total.
+- Persist cart state across page refreshes using an appropriate client-side mechanism.
+- Revalidate current product prices and availability with the backend before order submission.
+- Handle unavailable or inactive products clearly.
+Do not add an online payment gateway unless the owner specifically requests it. For the initial version, provide a WhatsApp order/enquiry flow.
+4.2 WhatsApp integration
+Create a single configurable WhatsApp business number in admin settings.
+
+Use a safe WhatsApp URL format such as:
+
+https://wa.me/<country_code_and_number>?text=<url_encoded_message>
+
+Use the correct configured number, with country code and digits only.
+
+Create prefilled messages for:
+- Individual product enquiry.
+- Cart/order enquiry.
+- Bulk order enquiry.
+Do not hardcode an uncertain phone number from the low-resolution screenshot.
+4.3 Admin authentication
+Create a separate admin area at:
+
+/admin/login
+
+and:
+
+/admin/dashboard
+
+Requirements:
+- Secure admin login.
+- Password hashing with bcrypt.
+- JWT-based authentication.
+- Protected admin API routes.
+- Logout.
+- Login validation and error messages.
+- Rate limiting on authentication endpoints.
+- Do not create a public admin registration page.
+- Provide a secure one-time admin creation/seed script using environment variables.
+- Never commit default production credentials or secrets to Git.
+Use secure, HTTP-only cookies for JWT storage where the deployment architecture supports them. Configure Secure, SameSite and cookie settings correctly for the production domain. Protect state-changing requests against CSRF when cookie-based authentication is used.
+4.4 Admin dashboard
+The admin dashboard is an additional functional area. It must not alter or redesign the customer-facing storefront.
+
+Build a clean, practical admin interface with:
+Dashboard overview
+- Total products.
+- Active products.
+- Total enquiries.
+- New/unread enquiries.
+- Recent enquiries.
+Product management
+- Create product.
+- Edit product.
+- Delete or deactivate product.
+- Upload/replace product image.
+- Update product name.
+- Update category.
+- Update description and size.
+- Update price.
+- Update unit.
+- Mark product active/inactive.
+- Set featured product.
+Price-list management
+- Add price-list entry.
+- Edit entry.
+- Delete entry.
+- Update product/size/pack details.
+- Update amount and unit.
+- Set display order.
+- Mark price as confirmed or pending verification.
+Enquiry management
+- View bulk enquiries.
+- View product/cart enquiries when captured.
+- View customer/business name.
+- View requested products and quantity.
+- View submission date.
+- Change enquiry status: New, Contacted, In Progress, Completed or Cancelled.
+- Add internal admin notes.
+- Search and filter enquiries.
+Business settings
+- Company name.
+- Logo.
+- Tagline.
+- Phone numbers.
+- WhatsApp number.
+- Email.
+- Business address.
+- Footer content.
+- Hero text and image.
+- Featured product.
+- Announcement-bar text.
+Changes saved by the admin must be reflected on the storefront through the API without editing frontend source code.
+5. Technology stack
+Use the following stack.
+Frontend
+- React.js.
+- TypeScript.
+- Vite.
+- React Router.
+- Plain CSS or CSS modules with reusable components.
+- Axios or a well-structured Fetch API service.
+- React Context or an appropriate lightweight state solution for cart and authentication state.
+- Responsive design.
+Do not introduce a UI component library that changes the supplied design. Build the visual components with controlled CSS.
+Backend
+- Node.js.
+- Express.js.
+- JavaScript or TypeScript (prefer TypeScript if the entire backend can be implemented consistently).
+- REST API.
+- Mongoose.
+- JWT authentication.
+- bcrypt.
+- Zod or express-validator for request validation.
+- Multer for image uploads if local uploads are used.
+- Helmet.
+- CORS with explicit allowed origins.
+- Rate limiting.
+- Centralized error handling.
+Database
+- MongoDB.
+- Mongoose models.
+- Environment-based MongoDB connection string.
+- Database indexes where appropriate.
+- Created/updated timestamps.
+- Consistent data validation.
+6. Suggested project structure
+Create a clean project with separate frontend and backend folders:
+harishbala-enterprises/
+│
+├── frontend/
+│   ├── public/
+│   │   ├── images/
+│   │   └── logo/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── AnnouncementBar.tsx
+│   │   │   ├── Header.tsx
+│   │   │   ├── Hero.tsx
+│   │   │   ├── ProductCard.tsx
+│   │   │   ├── ProductGrid.tsx
+│   │   │   ├── PriceList.tsx
+│   │   │   ├── BulkEnquiryForm.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── CartDrawer.tsx
+│   │   │   └── LoadingState.tsx
+│   │   ├── pages/
+│   │   │   ├── HomePage.tsx
+│   │   │   ├── AdminLoginPage.tsx
+│   │   │   └── AdminDashboardPage.tsx
+│   │   ├── services/
+│   │   │   ├── api.ts
+│   │   │   ├── productService.ts
+│   │   │   ├── enquiryService.ts
+│   │   │   └── authService.ts
+│   │   ├── context/
+│   │   │   ├── CartContext.tsx
+│   │   │   └── AuthContext.tsx
+│   │   ├── hooks/
+│   │   ├── types/
+│   │   ├── styles/
+│   │   │   └── global.css
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── .env.example
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── database.ts
+│   │   ├── models/
+│   │   │   ├── Product.ts
+│   │   │   ├── Category.ts
+│   │   │   ├── PriceList.ts
+│   │   │   ├── Enquiry.ts
+│   │   │   ├── Admin.ts
+│   │   │   └── BusinessSettings.ts
+│   │   ├── controllers/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   │   ├── authMiddleware.ts
+│   │   │   ├── errorMiddleware.ts
+│   │   │   └── validateMiddleware.ts
+│   │   ├── services/
+│   │   ├── validators/
+│   │   ├── utils/
+│   │   ├── scripts/
+│   │   │   └── createAdmin.ts
+│   │   ├── app.ts
+│   │   └── server.ts
+│   ├── uploads/
+│   ├── .env.example
+│   └── package.json
+│
+├── README.md
+├── .gitignore
+└── package.json
+You may adjust the exact structure if needed, but keep frontend and backend clearly separated and maintain a modular architecture.
+7. MongoDB data models
+Implement proper Mongoose schemas.
+Product
+Suggested fields:
+- name
+- slug
+- description
+- category (reference to Category)
+- image
+- gallery (optional)
+- sizeOrSpecification
+- price
+- priceUnit (for example: piece, pack, bottle, roll)
+- minimumOrderQuantity
+- isPriceConfirmed
+- isActive
+- isFeatured
+- displayOrder
+- createdAt
+- updatedAt
+Validate price as a non-negative number. Do not allow invalid or missing product identifiers.
+Category
+Suggested fields:
+- name
+- slug
+- description
+- image
+- isActive
+- displayOrder
+- createdAt
+- updatedAt
+PriceList
+Suggested fields:
+- product (optional reference to Product)
+- displayName
+- specification
+- amount
+- unit
+- isPriceConfirmed
+- isActive
+- displayOrder
+- createdAt
+- updatedAt
+Enquiry
+Suggested fields:
+- referenceNumber
+- enquiryType (product, cart or bulk)
+- businessName
+- customerName (optional)
+- phone (optional)
+- email (optional)
+- items (array of product references and submitted quantities/details)
+- productRequirement
+- quantity
+- notes
+- status
+- adminNotes
+- createdAt
+- updatedAt
+Do not trust prices or totals sent by the browser. Recalculate values using current database records if an order summary is stored.
+Admin
+Suggested fields:
+- name
+- email (unique)
+- passwordHash
+- role
+- isActive
+- lastLoginAt
+- createdAt
+- updatedAt
+Never store plain-text passwords.
+BusinessSettings
+Suggested fields:
+- companyName
+- logo
+- tagline
+- announcementText
+- heroTitle
+- heroDescription
+- heroImage
+- featuredProduct
+- contactNumbers
+- whatsappNumber
+- email
+- address
+- footerText
+- updatedAt
+Use a single settings record or a controlled settings service so the storefront can retrieve current business details.
+8. REST API endpoints
+Create and document these APIs.
+Public APIs
+GET    /api/health
+GET    /api/settings
+GET    /api/categories
+GET    /api/products
+GET    /api/products/:id
+GET    /api/price-list
+POST   /api/enquiries
+POST   /api/enquiries/cart
+Support appropriate query filters such as category, search, active status and pagination.
+
+Never expose private admin information through public APIs.
+Admin authentication APIs
+POST   /api/admin/auth/login
+POST   /api/admin/auth/logout
+GET    /api/admin/auth/me
+Protected admin APIs
+GET    /api/admin/dashboard/stats
+
+GET    /api/admin/products
+POST   /api/admin/products
+GET    /api/admin/products/:id
+PUT    /api/admin/products/:id
+DELETE /api/admin/products/:id
+
+GET    /api/admin/categories
+POST   /api/admin/categories
+PUT    /api/admin/categories/:id
+DELETE /api/admin/categories/:id
+
+GET    /api/admin/price-list
+POST   /api/admin/price-list
+PUT    /api/admin/price-list/:id
+DELETE /api/admin/price-list/:id
+
+GET    /api/admin/enquiries
+GET    /api/admin/enquiries/:id
+PATCH  /api/admin/enquiries/:id/status
+PATCH  /api/admin/enquiries/:id/notes
+
+GET    /api/admin/settings
+PUT    /api/admin/settings
+POST   /api/admin/upload
+All admin endpoints must require valid authentication and authorization.
+
+Use consistent JSON response formats and appropriate HTTP status codes.
+9. Frontend behaviour and API integration
+- Fetch products, categories, price list and business settings from the backend.
+- Display a loading state while data is being fetched.
+- Display a friendly error state if the API fails.
+- Do not silently replace failed API data with fake products.
+- Keep the storefront usable on supported screen sizes.
+- Use reusable components.
+- Keep business content data-driven.
+- Use environment variables for the API base URL.
+- Ensure all links and buttons have meaningful actions.
+- Ensure form submission is connected to the real API.
+- Do not leave placeholder buttons that do nothing.
+10. Image and asset handling
+The reference image contains product photos and company branding. Use actual owner-provided assets when available.
+- Keep assets organized.
+- Use descriptive file names.
+- Use image compression and appropriate formats.
+- Use lazy loading for product images below the fold.
+- Provide meaningful alt text.
+- Prevent broken-image icons.
+- Do not use random images that misrepresent the products.
+- Make it possible for the admin to upload and replace product images.
+If local file uploads are implemented, validate file type and size, generate safe file names, and prevent executable uploads. For production, use persistent storage or an image-storage service rather than assuming a temporary deployment filesystem will retain uploads.
+11. Security requirements
+Implement:
+- bcrypt password hashing.
+- JWT authentication.
+- Secure cookie handling where supported.
+- Protected admin routes and APIs.
+- Server-side validation.
+- Input sanitization.
+- Helmet security headers.
+- Explicit CORS allowlist.
+- Rate limiting, especially for login and public enquiry endpoints.
+- Safe MongoDB queries; do not pass raw user input directly into query operators.
+- Safe image upload validation.
+- Centralized error handling.
+- No stack traces or secrets in production responses.
+- No hardcoded passwords, API keys or database credentials.
+- .env files excluded from Git.
+- A .env.example containing placeholder values only.
+Do not store passwords in localStorage or sessionStorage. Do not expose JWT secrets or MongoDB connection strings in frontend code.
+12. Environment variables
+Create separate environment files.
+frontend/.env.example
+VITE_API_URL=http://localhost:5000/api
+backend/.env.example
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://127.0.0.1:27017/harishbala_enterprises
+JWT_SECRET=replace_with_a_long_random_secret
+JWT_EXPIRES_IN=1d
+FRONTEND_URL=http://localhost:5173
+COOKIE_SECURE=false
+WHATSAPP_NUMBER=replace_with_verified_number
+Document production cookie, CORS, domain and HTTPS settings in the README.
+13. Initial data and content verification
+Create a seed script for the initial categories and products.
+
+Use the product names listed in this prompt. Add only prices and specifications that can be confidently verified from the supplied image or owner-provided information.
+
+The reference screenshot is narrow and some small text is not reliably readable. Therefore:
+- Do not guess unclear price digits.
+- Do not invent contact numbers.
+- Do not invent email addresses or addresses.
+- Do not invent product sizes or pack quantities.
+- Mark uncertain information as pending verification in the admin system.
+- Allow the owner to update every product and business detail.
+The storefront should display a clear enquiry action for a product whose price is pending confirmation, rather than presenting a fabricated price.
+14. Testing requirements
+Implement or document tests for:
+- Database connection.
+- Product listing.
+- Product details.
+- Cart quantity and totals.
+- Invalid enquiry submission.
+- Successful bulk enquiry submission.
+- Admin login success and failure.
+- Access to protected APIs without authentication.
+- Product creation and update by admin.
+- Price-list update.
+- Enquiry status update.
+- Image upload validation.
+- API error handling.
+Before declaring the project complete, run:
+- Frontend production build.
+- Backend TypeScript build or syntax checks.
+- Available automated tests.
+- Basic end-to-end checks for the important customer flows.
+Fix all errors rather than merely listing them.
+15. Deployment requirements
+Prepare the application for deployment.
+
+Document:
+- MongoDB Atlas setup.
+- Backend hosting setup.
+- Frontend hosting setup.
+- Environment variable configuration.
+- Production build commands.
+- CORS configuration.
+- Domain and HTTPS setup.
+- Persistent image storage.
+- Admin creation.
+- Database backup recommendations.
+The application must not depend on a developer's local machine or local MongoDB database in production.
+16. README requirements
+Generate a complete README.md with:
+1. Project overview.
+2. Features.
+3. Technology stack.
+4. Folder structure.
+5. Prerequisites.
+6. MongoDB setup.
+7. Frontend installation.
+8. Backend installation.
+9. Environment configuration.
+10. Admin account creation.
+11. Development commands.
+12. Production build commands.
+13. API endpoint documentation.
+14. Image upload configuration.
+15. Deployment steps.
+16. Common errors and troubleshooting.
+Provide exact commands that work with the generated package files.
+17. Code quality and delivery rules
+These requirements are mandatory:
+- Generate actual source code, not just explanations or pseudocode.
+- Implement frontend and backend completely.
+- Do not omit files with statements such as “add your code here”.
+- Do not leave TODO comments for core functionality.
+- Do not create fake API responses as a substitute for backend integration.
+- Do not hardcode product data in the storefront when it belongs in MongoDB.
+- Do not put MongoDB credentials or JWT secrets in frontend files.
+- Use TypeScript types consistently in the frontend.
+- Use reusable React components.
+- Use modular Express routes, controllers, services and models.
+- Handle loading, success, empty and error states.
+- Make every visible customer-facing button functional.
+- Ensure the admin dashboard actually saves changes to MongoDB.
+- Ensure admin changes appear on the public storefront.
+- Preserve the reference image's visual design.
+18. Required implementation workflow for Google AI Studio
+Work in the following order:
+
+Phase 1 — Reference analysis
+- Inspect the attached screenshot.
+- Identify typography, colours, layout, section heights, image positions and component dimensions.
+- Establish the reference viewport and design tokens.
+- Do not start redesigning the page.
+Phase 2 — Frontend storefront
+- Build the announcement bar, header, hero, product grid, price list, bulk enquiry and footer.
+- Match the reference design.
+- Use real API service functions for all dynamic data.
+Phase 3 — Backend and MongoDB
+- Create the Express application.
+- Connect MongoDB.
+- Create all Mongoose models.
+- Implement public and admin APIs.
+- Add validation and error handling.
+Phase 4 — Functional integration
+- Connect product catalogue to MongoDB.
+- Implement cart.
+- Implement WhatsApp actions.
+- Connect bulk enquiry form.
+- Connect admin dashboard to protected APIs.
+Phase 5 — Testing and visual comparison
+- Run the frontend and backend.
+- Fix compilation and runtime errors.
+- Test all customer and admin workflows.
+- Compare the storefront against the reference screenshot.
+- Correct visual differences without redesigning the original.
+Phase 6 — Delivery
+- Provide all project files.
+- Provide both .env.example files.
+- Provide database seed and admin creation scripts.
+- Provide README.
+- Provide exact local run and production build commands.
+- List any remaining owner inputs, such as verified contact details, actual product images or confirmed prices.
+19. Final acceptance checklist
+The project is complete only when all applicable items below are satisfied.
+Visual
+- [ ] Announcement bar matches the reference.
+- [ ] Header and navigation match the reference.
+- [ ] Hero section matches the reference.
+- [ ] Product grid and product cards match the reference.
+- [ ] Price list matches the reference.
+- [ ] Bulk enquiry section matches the reference.
+- [ ] Footer matches the reference.
+- [ ] Typography, colours, spacing and dimensions have been visually checked.
+- [ ] Mobile layout has no overflow or broken elements.
+Functionality
+- [ ] Products load from MongoDB.
+- [ ] Product categories work.
+- [ ] Cart add, update and remove work.
+- [ ] WhatsApp links work.
+- [ ] Bulk enquiry saves to MongoDB.
+- [ ] Enquiry reference number is generated.
+- [ ] Admin login and logout work.
+- [ ] Protected routes reject unauthenticated users.
+- [ ] Admin can manage products and prices.
+- [ ] Admin can manage enquiries.
+- [ ] Admin can update business settings.
+- [ ] Storefront reflects admin updates.
+Delivery
+- [ ] Complete frontend source.
+- [ ] Complete backend source.
+- [ ] MongoDB models and seed scripts.
+- [ ] Separate environment examples.
+- [ ] README with working commands.
+- [ ] Production build succeeds.
+- [ ] No core feature is left as a non-functional placeholder.
+FINAL INSTRUCTION TO GOOGLE AI STUDIO
+Build the complete Harish Bala Enterprises application described above.
+
+The attached reference screenshot must remain the visual source of truth. Do not change its font sizes, typography, colours, spacing, alignment, section order, product-card arrangement or overall design.
+
+Add the full MERN stack functionality behind the existing design. Keep the customer storefront visually faithful and implement the admin dashboard as a separate protected area.
+
+Generate and maintain the actual project files. Do not stop after creating a homepage or a visual prototype. Continue until the frontend, backend, MongoDB integration, authentication, cart, enquiry workflow, admin management, testing and README are implemented.
+
+If the environment cannot complete all files in one response, work in clearly identified phases and continue from the existing files without overwriting or breaking completed work. Never claim that a feature is complete unless its code has actually been created and tested.

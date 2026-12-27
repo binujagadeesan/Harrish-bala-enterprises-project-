@@ -1,0 +1,6 @@
+{
+  "name": "Harrish Bala Enterprises",
+  "description": "Eco-friendly areca leaf plates, compostable bio paper cups, food containers, and bulk catering supply storefront with admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
