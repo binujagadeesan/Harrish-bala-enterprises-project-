@@ -46,8 +46,49 @@ function parseItemQty(raw: string): number {
   return Number.isFinite(n) && n > 0 ? Math.min(n, 10_000_000) : 0;
 }
 
+const COUNTRY_CODES = [
+  { code: '+91', label: '🇮🇳 +91 (India)' },
+  { code: '+1', label: '🇺🇸 +1 (US / Canada)' },
+  { code: '+44', label: '🇬🇧 +44 (UK)' },
+  { code: '+971', label: '🇦🇪 +971 (UAE)' },
+  { code: '+966', label: '🇸🇦 +966 (Saudi Arabia)' },
+  { code: '+65', label: '🇸🇬 +65 (Singapore)' },
+  { code: '+60', label: '🇲🇾 +60 (Malaysia)' },
+  { code: '+61', label: '🇦🇺 +61 (Australia)' },
+  { code: '+49', label: '🇩🇪 +49 (Germany)' },
+  { code: '+33', label: '🇫🇷 +33 (France)' },
+  { code: '+81', label: '🇯🇵 +81 (Japan)' },
+  { code: '+82', label: '🇰🇷 +82 (South Korea)' },
+  { code: '+86', label: '🇨🇳 +86 (China)' },
+  { code: '+94', label: '🇱🇰 +94 (Sri Lanka)' },
+  { code: '+977', label: '🇳🇵 +977 (Nepal)' },
+  { code: '+880', label: '🇧🇩 +880 (Bangladesh)' },
+  { code: '+92', label: '🇵🇰 +92 (Pakistan)' },
+  { code: '+974', label: '🇶🇦 +974 (Qatar)' },
+  { code: '+968', label: '🇴🇲 +968 (Oman)' },
+  { code: '+965', label: '🇰🇼 +965 (Kuwait)' },
+  { code: '+973', label: '🇧🇭 +973 (Bahrain)' },
+  { code: '+27', label: '🇿🇦 +27 (South Africa)' },
+  { code: '+234', label: '🇳🇬 +234 (Nigeria)' },
+  { code: '+254', label: '🇰🇪 +254 (Kenya)' },
+  { code: '+55', label: '🇧🇷 +55 (Brazil)' },
+  { code: '+52', label: '🇲🇽 +52 (Mexico)' },
+  { code: '+39', label: '🇮🇹 +39 (Italy)' },
+  { code: '+34', label: '🇪🇸 +34 (Spain)' },
+  { code: '+31', label: '🇳🇱 +31 (Netherlands)' },
+  { code: '+41', label: '🇨🇭 +41 (Switzerland)' },
+  { code: '+46', label: '🇸🇪 +46 (Sweden)' },
+  { code: '+64', label: '🇳🇿 +64 (New Zealand)' },
+  { code: '+62', label: '🇮🇩 +62 (Indonesia)' },
+  { code: '+66', label: '🇹🇭 +66 (Thailand)' },
+  { code: '+84', label: '🇻🇳 +84 (Vietnam)' },
+  { code: '+63', label: '🇵🇭 +63 (Philippines)' },
+];
+
 export function BulkEnquiryForm({ settings, products, priceList, customer }: BulkEnquiryFormProps) {
   const [businessName, setBusinessName] = useState(customer?.ownerName || '');
+  const [countryCode, setCountryCode] = useState('+91');
+  const [phoneNumber, setPhoneNumber] = useState(customer?.mobileNumber || '');
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -182,6 +223,11 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
       setError('Please enter your name or hotel / business name.');
       return;
     }
+    const phoneDigits = phoneNumber.replace(/\D/g, '');
+    if (phoneDigits.length < 6 || phoneDigits.length > 15) {
+      setError('Please enter a valid phone number.');
+      return;
+    }
     if (selectedItems.length === 0) {
       setError('Please select at least one product for your bulk enquiry.');
       return;
@@ -218,7 +264,7 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
         productRequirement: summaryText,
         quantity: totalQuantity,
         quantityUnit: selectedItems.length === 1 ? selectedItems[0].unit : 'items',
-        phone: customer?.mobileNumber,
+        phone: `${countryCode} ${phoneDigits}`,
         email: customer?.email,
         notes: breakdownNotes,
       });
@@ -226,6 +272,9 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
         referenceNumber: res.data.referenceNumber,
         whatsappUrl: res.data.whatsappUrl,
       });
+      if (res.data.whatsappUrl) {
+        window.open(res.data.whatsappUrl, '_blank', 'noopener,noreferrer');
+      }
       setSelectedItems([]);
       setSearchQuery('');
       setDropdownOpen(false);
@@ -309,6 +358,36 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
                   autoComplete="organization"
                   className="w-full bg-white border border-[#d1d7cc] rounded-sm px-3.5 py-2.5 text-[13.5px] text-[#1e2420] placeholder:text-[#869087] focus:border-[#16422a] focus:outline-none focus:ring-1 focus:ring-[#16422a]"
                 />
+              </div>
+
+              <div>
+                <label htmlFor="hbe-phone-number" className="block text-[12px] font-semibold text-[#1e2420] mb-1.5">
+                  Phone / WhatsApp Number <span className="text-[#c0392b]">*</span>
+                </label>
+                <div className="flex gap-2">
+                  <select
+                    aria-label="Country code"
+                    value={countryCode}
+                    onChange={(e) => setCountryCode(e.target.value)}
+                    className="bg-white border border-[#d1d7cc] rounded-sm px-2.5 py-2.5 text-[13px] text-[#1e2420] focus:border-[#16422a] focus:outline-none focus:ring-1 focus:ring-[#16422a]"
+                  >
+                    {COUNTRY_CODES.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    id="hbe-phone-number"
+                    type="tel"
+                    required
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    placeholder="Enter phone number"
+                    autoComplete="tel-national"
+                    className="flex-1 bg-white border border-[#d1d7cc] rounded-sm px-3.5 py-2.5 text-[13.5px] text-[#1e2420] placeholder:text-[#869087] focus:border-[#16422a] focus:outline-none focus:ring-1 focus:ring-[#16422a]"
+                  />
+                </div>
               </div>
 
               {/* Multi-Select Product Picker */}
