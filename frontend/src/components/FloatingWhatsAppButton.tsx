@@ -12,12 +12,23 @@ export function FloatingWhatsAppButton({ settings }: FloatingWhatsAppButtonProps
 
   if (!waUrl) return null;
 
+  const handleScrollToEnquiry = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById('bulk-enquiry');
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const nameInput = document.getElementById('hbe-business-name');
+      if (nameInput instanceof HTMLInputElement) {
+        setTimeout(() => nameInput.focus(), 400);
+      }
+    }
+  };
+
   return (
     <a
-      href={waUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
+      href="#bulk-enquiry"
+      onClick={handleScrollToEnquiry}
+      aria-label="Open WhatsApp Enquiry Form"
       className="group fixed bottom-5 right-4 sm:right-6 z-40 flex items-center gap-2.5 focus:outline-none"
     >
       {/* Clean floating label pill on hover / desktop */}

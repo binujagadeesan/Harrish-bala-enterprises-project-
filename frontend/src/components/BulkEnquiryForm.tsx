@@ -228,11 +228,6 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
       setError('Please enter a valid phone number.');
       return;
     }
-    if (selectedItems.length === 0) {
-      setError('Please select at least one product for your bulk enquiry.');
-      return;
-    }
-
     const missingQtyItems = selectedItems.filter((i) => parseItemQty(i.quantity) <= 0);
     if (missingQtyItems.length > 0) {
       setShowQtyErrors(true);
@@ -243,27 +238,32 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
 
     setShowQtyErrors(false);
 
-    const summaryText = selectedItems
-      .map((i) => `${i.name} (${parseItemQty(i.quantity)} ${i.unit})`)
-      .join(', ')
-      .slice(0, 480);
+    const hasProducts = selectedItems.length > 0;
+    const summaryText = hasProducts
+      ? selectedItems
+          .map((i) => `${i.name} (${parseItemQty(i.quantity)} ${i.unit})`)
+          .join(', ')
+          .slice(0, 480)
+      : 'General WhatsApp Enquiry (No specific product selected)';
 
-    const breakdownNotes = [
-      'Selected Products:',
-      ...selectedItems.map((i) => {
-        const q = parseItemQty(i.quantity);
-        return `- ${i.name}: ${q} ${i.unit} x Rs.${i.price.toFixed(2)} = Rs.${(i.price * q).toFixed(2)}`;
-      }),
-      `Estimated Subtotal: Rs.${estimatedTotal.toFixed(2)} (indicative)`,
-    ].join('\n');
+    const breakdownNotes = hasProducts
+      ? [
+          'Selected Products:',
+          ...selectedItems.map((i) => {
+            const q = parseItemQty(i.quantity);
+            return `- ${i.name}: ${q} ${i.unit} x Rs.${i.price.toFixed(2)} = Rs.${(i.price * q).toFixed(2)}`;
+          }),
+          `Estimated Subtotal: Rs.${estimatedTotal.toFixed(2)} (indicative)`,
+        ].join('\n')
+      : 'General WhatsApp enquiry submitted without selecting specific products.';
 
     setSubmitting(true);
     try {
       const res = await submitBulkEnquiry({
         businessName: cleanName,
         productRequirement: summaryText,
-        quantity: totalQuantity,
-        quantityUnit: selectedItems.length === 1 ? selectedItems[0].unit : 'items',
+        quantity: hasProducts ? totalQuantity : 1,
+        quantityUnit: hasProducts ? (selectedItems.length === 1 ? selectedItems[0].unit : 'items') : 'enquiry',
         phone: `${countryCode} ${phoneDigits}`,
         email: customer?.email,
         notes: breakdownNotes,
