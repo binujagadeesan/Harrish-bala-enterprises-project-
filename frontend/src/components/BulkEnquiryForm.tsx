@@ -89,6 +89,8 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
   const [businessName, setBusinessName] = useState(customer?.ownerName || '');
   const [countryCode, setCountryCode] = useState('+91');
   const [phoneNumber, setPhoneNumber] = useState(customer?.mobileNumber || '');
+  const [lookingForProduct, setLookingForProduct] = useState<'yes' | 'no' | null>(null);
+  const [remarks, setRemarks] = useState('');
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -228,6 +230,19 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
       setError('Please enter a valid phone number.');
       return;
     }
+    if (!lookingForProduct) {
+      setError('Please select Yes or No for "Looking for a product?".');
+      return;
+    }
+    if (lookingForProduct === 'yes' && selectedItems.length === 0) {
+      setError('Please select at least one product.');
+      return;
+    }
+    const cleanRemarks = remarks.trim();
+    if (cleanRemarks.length < 3) {
+      setError('Please enter your remarks before sending to WhatsApp.');
+      return;
+    }
     const missingQtyItems = selectedItems.filter((i) => parseItemQty(i.quantity) <= 0);
     if (missingQtyItems.length > 0) {
       setShowQtyErrors(true);
@@ -238,7 +253,7 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
 
     setShowQtyErrors(false);
 
-    const hasProducts = selectedItems.length > 0;
+    const hasProducts = lookingForProduct === 'yes' && selectedItems.length > 0;
     const summaryText = hasProducts
       ? selectedItems
           .map((i) => `${i.name} (${parseItemQty(i.quantity)} ${i.unit})`)
@@ -254,8 +269,9 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
             return `- ${i.name}: ${q} ${i.unit} x Rs.${i.price.toFixed(2)} = Rs.${(i.price * q).toFixed(2)}`;
           }),
           `Estimated Subtotal: Rs.${estimatedTotal.toFixed(2)} (indicative)`,
+          `Remarks: ${cleanRemarks}`,
         ].join('\n')
-      : 'General WhatsApp enquiry submitted without selecting specific products.';
+      : `General WhatsApp enquiry (no specific product).\nRemarks: ${cleanRemarks}`;
 
     setSubmitting(true);
     try {
@@ -277,6 +293,8 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
       }
       setSelectedItems([]);
       setSearchQuery('');
+      setRemarks('');
+      setLookingForProduct(null);
       setDropdownOpen(false);
       setShowQtyErrors(false);
     } catch (err) {
@@ -390,6 +408,47 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
                 </div>
               </div>
 
+              <div>
+                <label className="block text-[12px] font-semibold text-[#1e2420] mb-1.5">
+                  Looking for a product? <span className="text-[#c0392b]">*</span>
+                </label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLookingForProduct('yes');
+                      setError(null);
+                    }}
+                    className={`py-2.5 px-3 rounded-sm border text-[13px] font-semibold transition-colors cursor-pointer ${
+                      lookingForProduct === 'yes'
+                        ? 'bg-[#16422a] text-white border-[#16422a]'
+                        : 'bg-white text-[#1e2420] border-[#d1d7cc] hover:border-[#16422a]'
+                    }`}
+                  >
+                    Yes (Select Product)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLookingForProduct('no');
+                      setSelectedItems([]);
+                      setDropdownOpen(false);
+                      setShowQtyErrors(false);
+                      setError(null);
+                    }}
+                    className={`py-2.5 px-3 rounded-sm border text-[13px] font-semibold transition-colors cursor-pointer ${
+                      lookingForProduct === 'no'
+                        ? 'bg-[#16422a] text-white border-[#16422a]'
+                        : 'bg-white text-[#1e2420] border-[#d1d7cc] hover:border-[#16422a]'
+                    }`}
+                  >
+                    No (General Enquiry)
+                  </button>
+                </div>
+              </div>
+
+              {lookingForProduct === 'yes' && (
+              <>
               {/* Multi-Select Product Picker */}
               <div ref={dropdownRef} className="relative">
                 <label className="block text-[12px] font-semibold text-[#1e2420] mb-1.5">
@@ -617,6 +676,23 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
                     </span>
                   </div>
                 )}
+              </div>
+              </>
+              )}
+
+              <div>
+                <label htmlFor="hbe-remarks" className="block text-[12px] font-semibold text-[#1e2420] mb-1.5">
+                  Remarks <span className="text-[#c0392b]">*</span>
+                </label>
+                <textarea
+                  id="hbe-remarks"
+                  required
+                  rows={3}
+                  value={remarks}
+                  onChange={(e) => setRemarks(e.target.value)}
+                  placeholder="Enter your requirement, delivery location, or message..."
+                  className="w-full bg-white border border-[#d1d7cc] rounded-sm px-3.5 py-2.5 text-[13.5px] text-[#1e2420] placeholder:text-[#869087] focus:border-[#16422a] focus:outline-none focus:ring-1 focus:ring-[#16422a]"
+                />
               </div>
 
               {error && (
