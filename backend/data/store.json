@@ -1100,5 +1100,25 @@
     "updatedAt": "2026-12-27T11:37:30.380Z"
   },
   "admins": [],
-  "enquiries": []
+  "enquiries": [
+    {
+      "id": "enq-fcc83e1b644d",
+      "referenceNumber": "HBE-261229-8333",
+      "enquiryType": "bulk",
+      "businessName": "binu",
+      "customerName": "",
+      "phone": "",
+      "email": "",
+      "items": [],
+      "productRequirement": "5\" Round Areca Plate (100 pc)",
+      "quantity": 100,
+      "quantityUnit": "pc",
+      "estimatedTotal": 0,
+      "notes": "Selected Products:\n- 5\" Round Areca Plate: 100 pc x Rs.1.50 = Rs.150.00\nEstimated Subtotal: Rs.150.00 (indicative)",
+      "status": "New",
+      "adminNotes": "",
+      "createdAt": "2026-12-29T15:36:54.344Z",
+      "updatedAt": "2026-12-29T15:36:54.344Z"
+    }
+  ]
 }
