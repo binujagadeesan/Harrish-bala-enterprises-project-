@@ -73,6 +73,7 @@ const enquirySchema = new Schema(
     email: { type: String, default: '' },
     items: { type: [enquiryItemSchema], default: [] },
     productRequirement: { type: String, required: true, trim: true },
+    lookingForProduct: { type: String, enum: ['Yes', 'No'], default: 'Yes' },
     quantity: { type: Number, required: true, min: 1 },
     quantityUnit: { type: String, default: 'pcs' },
     estimatedTotal: { type: Number, default: 0, min: 0 },

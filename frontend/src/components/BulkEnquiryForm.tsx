@@ -278,6 +278,7 @@ export function BulkEnquiryForm({ settings, products, priceList, customer }: Bul
       const res = await submitBulkEnquiry({
         businessName: cleanName,
         productRequirement: summaryText,
+        lookingForProduct: lookingForProduct === 'yes' ? 'Yes' : 'No',
         quantity: hasProducts ? totalQuantity : 1,
         quantityUnit: hasProducts ? (selectedItems.length === 1 ? selectedItems[0].unit : 'items') : 'enquiry',
         phone: `${countryCode} ${phoneDigits}`,

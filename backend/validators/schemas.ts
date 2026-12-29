@@ -56,6 +56,7 @@ export const bulkEnquirySchema = z.object({
   phone: z.string().trim().max(30).optional().default(''),
   email: z.string().trim().email('Invalid email').or(z.literal('')).optional().default(''),
   productRequirement: z.string().trim().min(2, 'Please select or enter a product requirement').max(500),
+  lookingForProduct: z.enum(['Yes', 'No']).optional(),
   quantity: z.coerce.number().int().positive('Quantity must be a positive number').max(10_000_000),
   quantityUnit: z.string().trim().max(30).optional().default('pcs'),
   notes: z.string().trim().max(1000).optional().default(''),
