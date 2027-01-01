@@ -28,6 +28,7 @@ router.get('/health', (_req, res) => {
 router.get('/settings', async (_req, res, next) => {
   try {
     const settings = await getSettings();
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     res.json({ success: true, data: settings });
   } catch (err) {
     next(err);
@@ -37,6 +38,7 @@ router.get('/settings', async (_req, res, next) => {
 router.get('/categories', async (_req, res, next) => {
   try {
     const categories = await listCategories(true);
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     res.json({ success: true, data: categories });
   } catch (err) {
     next(err);
@@ -48,6 +50,7 @@ router.get('/products', async (req, res, next) => {
     const categoryId = typeof req.query.category === 'string' ? req.query.category : undefined;
     const search = typeof req.query.search === 'string' ? req.query.search : undefined;
     const products = await listProducts({ onlyActive: true, categoryId, search });
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     res.json({ success: true, data: products });
   } catch (err) {
     next(err);
@@ -70,6 +73,7 @@ router.get('/products/:id', async (req, res, next) => {
 router.get('/price-list', async (_req, res, next) => {
   try {
     const priceList = await listPriceList(true);
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     res.json({ success: true, data: priceList });
   } catch (err) {
     next(err);
